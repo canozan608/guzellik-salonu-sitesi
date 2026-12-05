@@ -25,6 +25,24 @@ body {
 
 h1, h2, h3, .logo, .footer-col h4 { font-family: 'Playfair Display', serif; }
 
+.icon-svg {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    vertical-align: -0.15em;
+    flex-shrink: 0;
+}
+
+.stars .icon-svg {
+    width: 18px;
+    height: 18px;
+}
+
+.skill-chip .icon-svg {
+    width: 14px;
+    height: 14px;
+}
+
 .card, .profile-container, .table-card, .form-wrapper {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -212,7 +230,7 @@ h1, h2, h3, .logo, .footer-col h4 { font-family: 'Playfair Display', serif; }
 }
 
 .skill-chip { padding: 8px 14px; font-weight: 500; }
-.skill-chip i { color: var(--primary); margin-right: 5px; }
+.skill-chip i, .skill-chip .icon-svg { color: var(--primary); margin-right: 5px; }
 .schedule-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
 .schedule-item { padding: 14px; display: flex; flex-direction: column; gap: 4px; }
 .schedule-item.off { opacity: 0.6; }
@@ -258,7 +276,7 @@ tr:hover { background: #fcf9f4; }
 .form-field.full-width { grid-column: span 2; margin-bottom: 20px; }
 .form-field label { font-size: 0.85rem; font-weight: 600; }
 .input-with-icon { position: relative; }
-.input-with-icon i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--primary); }
+.input-with-icon i, .input-with-icon .icon-svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--primary); }
 
 .input-with-icon input, .input-with-icon select, .form-field textarea {
     width: 100%;
@@ -332,7 +350,7 @@ tr:hover { background: #fcf9f4; }
 .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px 35px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
 .footer-col h4 { color: #fff; font-size: 1.15rem; margin-bottom: 12px; }
 .footer-col p { font-size: 0.9rem; line-height: 1.6; color: #cbbba6; margin-bottom: 6px; }
-.footer-col i { color: var(--rose-accent); margin-right: 6px; }
+.footer-col i, .footer-col .icon-svg { color: var(--rose-accent); margin-right: 6px; }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; padding: 18px 20px; font-size: 0.85rem; color: #a89680; }
 
 /* Responsive */
