@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,31 +11,37 @@
 </head>
 <body data-page="booking">
 
-    <!-- Header / Navbar -->
     <header id="site-header" class="navbar"></header>
 
     <main class="main-content">
-        <!-- 4. Randevu Bölümü -->
         <section id="randevu" class="page-section active">
             <div class="form-wrapper">
+
                 <div class="form-header">
                     <h2>Book an Online Appointment</h2>
-                    <p>Select your desired service, preferred specialist, and time slot to confirm your visit instantly.</p>
+                    <p>Select your desired service, preferred specialist, and time slot to confirm your visit.</p>
                 </div>
 
                 <form id="appointmentForm" onsubmit="handleFormSubmit(event)">
+
                     <div class="form-row">
                         <div class="form-field">
                             <label for="fullName">Full Name *</label>
                             <div class="input-with-icon">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>
+                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="8" r="4"/>
+                                    <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/>
+                                </svg>
                                 <input type="text" id="fullName" required placeholder="Your Full Name">
                             </div>
                         </div>
+
                         <div class="form-field">
                             <label for="phone">Phone Number *</label>
                             <div class="input-with-icon">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.2 1l-2.3 2.2z"/></svg>
+                                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.2 1l-2.3 2.2z"/>
+                                </svg>
                                 <input type="tel" id="phone" required placeholder="+90 5XX XXX XX XX">
                             </div>
                         </div>
@@ -44,14 +51,19 @@
                         <div class="form-field">
                             <label for="service">Desired Service *</label>
                             <div class="input-with-icon">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="m15 4 1.5 3.5L20 9l-3.5 1.5L15 14l-1.5-3.5L10 9l3.5-1.5L15 4zM7 12l1 2.5L10.5 15 8 16l-1 2.5L6 16l-2.5-1L6 14.5 7 12zm9.5 3 .8 1.7L18 17.5l-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8.8-1.7z"/></svg>
+                                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="m15 4 1.5 3.5L20 9l-3.5 1.5L15 14l-1.5-3.5L10 9l3.5-1.5L15 4z"/>
+                                </svg>
                                 <select id="service" required></select>
                             </div>
                         </div>
+
                         <div class="form-field">
                             <label for="expert">Preferred Specialist</label>
                             <div class="input-with-icon">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5zm-1 2v2H9v1h2v2h1v-2h2v-1h-2v-2h-1z"/></svg>
+                                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/>
+                                </svg>
                                 <select id="expert"></select>
                             </div>
                         </div>
@@ -61,43 +73,59 @@
                         <div class="form-field">
                             <label for="date">Appointment Date *</label>
                             <div class="input-with-icon">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="17" rx="2"/>
+                                    <path d="M8 2v4M16 2v4M3 9h18"/>
+                                </svg>
                                 <input type="date" id="date" required>
                             </div>
                         </div>
+
                         <div class="form-field">
                             <label for="time">Select Time *</label>
                             <div class="input-with-icon">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 7v5l3 2"/>
+                                </svg>
                                 <select id="time" required></select>
                             </div>
                         </div>
                     </div>
 
+                    <p id="dateWarning" class="date-warning" role="alert" aria-live="polite"></p>
+
                     <div class="form-field full-width">
                         <label for="notes">Special Requests / Notes</label>
-                        <textarea id="notes" rows="3" placeholder="Any allergies or additional details you would like us to know..."></textarea>
+                        <textarea id="notes" rows="3" placeholder="Any additional details you would like us to know..."></textarea>
                     </div>
 
-                    <button type="submit" class="submit-btn"><svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-8.7 13.4-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg> Confirm Appointment</button>
+                    <button type="submit" class="submit-btn">
+                        Confirm Appointment
+                    </button>
+
                 </form>
             </div>
         </section>
     </main>
 
-    <!-- Modal Dialog -->
     <div id="modalOverlay" class="modal-backdrop">
         <div class="modal-box">
             <div class="modal-header-icon">
-                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.2 14.3-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.2 14.3-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9-6.3 6.3z"/>
+                </svg>
             </div>
+
             <h3>Appointment Confirmed!</h3>
             <p id="modalMessage"></p>
-            <button onclick="closeModal()" class="modal-close-btn">Great, Thank You</button>
+
+            <button onclick="closeModal()" class="modal-close-btn">
+                Great, Thank You
+            </button>
         </div>
     </div>
 
-    <!-- Footer -->
     <footer id="site-footer" class="site-footer"></footer>
 
     <script src="script.js"></script>
