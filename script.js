@@ -1,6 +1,13 @@
 let activeTableCategory = 'all';
 let isSyncingSelection = false;
 
+const STORAGE_KEYS = {
+    profileExpert: 'canSalon_profileExpert',
+    bookingService: 'canSalon_bookingService',
+    bookingExpert: 'canSalon_bookingExpert',
+    bookedAppointments: 'canSalon_bookedAppointments'
+};
+
 // Hizmet verileri (Ana sayfa kartlari, fiyat tablosu ve randevu formu icin ortak kaynak)
 const SERVICES = [
     {
@@ -145,6 +152,7 @@ const SERVICES = [
 // Uzman profilleri, tatil gunleri (0 = Pazar) ve dagitilan hizmetler
 const SPECIALISTS = [
     {
+        id: 'can-cin',
         name: 'Can Muhammet Ali Cin',
         formValue: 'Can Muhammet Ali Cin (Lead Color Specialist)',
         badge: 'Hair Design Specialist',
@@ -171,11 +179,12 @@ const SPECIALISTS = [
         ]
     },
     {
+        id: 'ata-goksal',
         name: 'Ata Göksal',
         formValue: 'Ata Göksal (Skin Care Specialist)',
         badge: 'Skin Care Specialist',
         role: 'Skin Care & Aesthetic Specialist',
-        avatar: 'Images/kart_2.jpeg',
+        avatar: 'Images/ata.jpg',
         rating: '4.8 / 5.0 (118 Reviews)',
         offDays: [0],
         offDayLabel: 'Sunday',
@@ -195,11 +204,12 @@ const SPECIALISTS = [
         ]
     },
     {
+        id: 'furkan-ertekin',
         name: 'Furkan Ertekin',
         formValue: 'Furkan Ertekin (Makeup Artist)',
         badge: 'Makeup Artist',
         role: 'Makeup & Lash/Brow Specialist',
-        avatar: 'Images/gelinmakyaji.jpg',
+        avatar: 'Images/furki.jpg',
         rating: '4.9 / 5.0 (96 Reviews)',
         offDays: [0],
         offDayLabel: 'Sunday',
@@ -217,11 +227,12 @@ const SPECIALISTS = [
         ]
     },
     {
+        id: 'numan-can',
         name: 'Numan Ozan Can',
         formValue: 'Numan Ozan Can (Bridal Hair Master)',
         badge: 'Nail Design Master',
         role: 'Nail Art & Manicure Specialist',
-        avatar: 'Images/kart_4.jpeg',
+        avatar: 'Images/ben.jpg',
         rating: '4.9 / 5.0 (84 Reviews)',
         offDays: [0],
         offDayLabel: 'Sunday',
@@ -256,13 +267,88 @@ const ICONS = {
     phone: '<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.2 1l-2.3 2.2z"/></svg>'
 };
 
-// Redirect to appointment page with pre-selected service
+const escapeJs = (str) => String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+// Kayitli randevulari oku / yaz
+function getBookedAppointments() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEYS.bookedAppointments);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveBookedAppointment(entry) {
+    const current = getBookedAppointments();
+    const exists = current.some(
+        item => item.expert === entry.expert && item.date === entry.date && item.time === entry.time
+    );
+    if (!exists) {
+        current.push(entry);
+        localStorage.setItem(STORAGE_KEYS.bookedAppointments, JSON.stringify(current));
+    }
+}
+
+function isSlotBooked(expertValue, dateStr, timeStr) {
+    if (!expertValue || expertValue === 'No Preference' || !dateStr || !timeStr) {
+        return false;
+    }
+    return getBookedAppointments().some(
+        item => item.expert === expertValue && item.date === dateStr && item.time === timeStr
+    );
+}
+
+// Hizmeti veren uzmani bul
+function findSpecialistByService(serviceName) {
+    return SPECIALISTS.find(exp => exp.services.includes(serviceName));
+}
+
+// Hizmetler sayfasindan uzman profiline yonlendir (secili hizmeti ve uzmani localStorage'a yaz)
+const viewSpecialistForService = (serviceName) => {
+    const matchedSpecialist = findSpecialistByService(serviceName);
+    localStorage.setItem(STORAGE_KEYS.bookingService, serviceName);
+    if (matchedSpecialist) {
+        localStorage.setItem(STORAGE_KEYS.profileExpert, matchedSpecialist.formValue);
+        localStorage.setItem(STORAGE_KEYS.bookingExpert, matchedSpecialist.formValue);
+    } else {
+        localStorage.removeItem(STORAGE_KEYS.profileExpert);
+        localStorage.removeItem(STORAGE_KEYS.bookingExpert);
+    }
+    window.location.href = `uzman_profili.html?service=${encodeURIComponent(serviceName)}`;
+};
+
+// Fiyat tablosundan veya direkt hizmetten randevu formuna yonlendir
 const quickSelectService = (serviceName) => {
+    const matchedSpecialist = findSpecialistByService(serviceName);
+    localStorage.setItem(STORAGE_KEYS.bookingService, serviceName);
+    if (matchedSpecialist) {
+        localStorage.setItem(STORAGE_KEYS.bookingExpert, matchedSpecialist.formValue);
+    } else {
+        localStorage.removeItem(STORAGE_KEYS.bookingExpert);
+    }
     window.location.href = `randevu_formu.html?service=${encodeURIComponent(serviceName)}`;
 };
 
-// Redirect to appointment page with pre-selected specialist
-const quickSelectExpert = (expertName) => {
+// Uzman profilinden randevu formuna yonlendir (hizmetten gelindiyse o hizmeti koru)
+const quickSelectExpert = (expertName, serviceFromContext = '') => {
+    const specialist = SPECIALISTS.find(exp => exp.formValue === expertName || exp.name === expertName);
+    const savedService = serviceFromContext || localStorage.getItem(STORAGE_KEYS.bookingService) || '';
+
+    if (specialist) {
+        localStorage.setItem(STORAGE_KEYS.bookingExpert, specialist.formValue);
+        const chosenService = specialist.services.includes(savedService)
+            ? savedService
+            : (specialist.services[0] || '');
+        if (chosenService) {
+            localStorage.setItem(STORAGE_KEYS.bookingService, chosenService);
+        }
+        window.location.href = `randevu_formu.html?expert=${encodeURIComponent(specialist.formValue)}&service=${encodeURIComponent(chosenService)}`;
+        return;
+    }
+
+    localStorage.setItem(STORAGE_KEYS.bookingExpert, expertName);
     window.location.href = `randevu_formu.html?expert=${encodeURIComponent(expertName)}`;
 };
 
@@ -307,12 +393,14 @@ function renderLayout(activePage) {
     }
 }
 
-// Ana sayfa hizmet kartlarini render et
+// Ana sayfa hizmet kartlarini render et (Uzman profiline yonlendiren buton dahil)
 function renderServiceCards() {
     const grid = document.getElementById('servicesGrid');
     if (!grid) return;
 
-    grid.innerHTML = SERVICES.filter(s => s.showOnHome).map((s, idx) => `
+    grid.innerHTML = SERVICES.filter(s => s.showOnHome).map((s, idx) => {
+        const safeName = escapeJs(s.name);
+        return `
         <!-- Card ${idx + 1} -->
         <div class="card">
             <div class="card-img-wrapper">
@@ -326,10 +414,11 @@ function renderServiceCards() {
                     <span>${ICONS.clock} ${s.duration}</span>
                     <span class="price">${s.price}</span>
                 </div>
-                <button class="card-btn" onclick="quickSelectService('${s.name.replace(/'/g, "\\'")}')">Book Appointment ${ICONS.arrowRight}</button>
+                <button class="card-btn" onclick="viewSpecialistForService('${safeName}')">View Specialist ${ICONS.arrowRight}</button>
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
 }
 
 // Fiyat listesi filtre butonlari ve tablo satirlarini render et
@@ -347,7 +436,7 @@ function renderPricePage() {
     if (tbody) {
         tbody.innerHTML = SERVICES.map(s => {
             const displayPrice = s.tablePrice || s.price;
-            const escapedName = s.name.replace(/'/g, "\\'");
+            const escapedName = escapeJs(s.name);
             return `
                 <tr data-category="${s.category}">
                     <td><span class="cat-badge ${s.badgeClass}">${s.category}</span></td>
@@ -361,15 +450,39 @@ function renderPricePage() {
     }
 }
 
-// Uzman profillerini render et
-function renderSpecialists() {
+// Uzman profillerini render et (Hizmetlerden gelindiyse ilgili hizmeti oncele ve randevuya aktar)
+function renderSpecialists(incomingService = '', incomingExpert = '') {
     const list = document.getElementById('expertsList');
     if (!list) return;
 
     const stars = Array(5).fill(ICONS.star).join('');
-    list.innerHTML = SPECIALISTS.map((exp, idx) => `
+    let orderedExperts = [...SPECIALISTS];
+
+    const priorityExpert = SPECIALISTS.find(
+        exp => exp.formValue === incomingExpert || exp.services.includes(incomingService)
+    );
+    if (priorityExpert) {
+        orderedExperts = [
+            priorityExpert,
+            ...SPECIALISTS.filter(exp => exp.id !== priorityExpert.id)
+        ];
+    }
+
+    list.innerHTML = orderedExperts.map((exp, idx) => {
+        const activeServiceForExpert =
+            incomingService && exp.services.includes(incomingService)
+                ? incomingService
+                : (exp.services[0] || '');
+
+        const safeExpert = escapeJs(exp.formValue);
+        const safeService = escapeJs(activeServiceForExpert);
+        const highlightNote = incomingService && exp.services.includes(incomingService)
+            ? `<p class="bio-text" style="margin-top: 8px; color: var(--primary-dark);"><strong>Selected Service from List:</strong> ${incomingService}</p>`
+            : '';
+
+        return `
         <!-- Specialist ${idx + 1} -->
-        <div class="profile-container">
+        <div class="profile-container" id="specialist-${exp.id}">
             <div class="profile-left">
                 <img src="${exp.avatar}" alt="${exp.name}" class="profile-avatar">
                 <div class="profile-badge">${ICONS.award} ${exp.badge}</div>
@@ -388,6 +501,7 @@ function renderSpecialists() {
                 <div class="skills-list">
                     ${exp.serviceLabels.map(srv => `<span class="skill-chip">${ICONS.check} ${srv}</span>`).join('')}
                 </div>
+                ${highlightNote}
                 <p class="bio-text" style="margin-top: 10px;">
                     <strong>Summary:</strong> ${exp.summary}
                 </p>
@@ -407,18 +521,14 @@ function renderSpecialists() {
                     </div>
                 </div>
                 <div style="margin-top: 20px;">
-                    <button class="card-btn" onclick="quickSelectExpert('${exp.formValue}')">
+                    <button class="card-btn" onclick="quickSelectExpert('${safeExpert}', '${safeService}')">
                         Book Appointment ${ICONS.arrowRight}
                     </button>
                 </div>
             </div>
         </div>
-    `).join('');
-}
-
-// Hizmeti veren uzmani bul
-function findSpecialistByService(serviceName) {
-    return SPECIALISTS.find(exp => exp.services.includes(serviceName));
+    `;
+    }).join('');
 }
 
 // Secili uzmana gore hizmet listesini doldur
@@ -440,6 +550,34 @@ function populateServiceOptions(allowedServices = null, selectedService = '') {
     }
 }
 
+// Secili uzman ve tarihe gore dolu saatleri isaretle ve uyari goster
+function refreshTimeSlots() {
+    const timeSelect = document.getElementById('time');
+    const expertSelect = document.getElementById('expert');
+    const dateInput = document.getElementById('date');
+    const warningEl = document.getElementById('dateWarning');
+    if (!timeSelect) return;
+
+    const previousTime = timeSelect.value;
+    const expertVal = expertSelect?.value || '';
+    const dateVal = dateInput?.value || '';
+
+    timeSelect.innerHTML = `<option value="">Choose a Time Slot...</option>` +
+        TIME_SLOTS.map(t => {
+            const booked = isSlotBooked(expertVal, dateVal, t);
+            return `<option value="${t}" ${booked ? 'disabled' : ''}>${t}${booked ? ' (Booked)' : ''}</option>`;
+        }).join('');
+
+    if (previousTime && !isSlotBooked(expertVal, dateVal, previousTime)) {
+        timeSelect.value = previousTime;
+    } else if (previousTime && isSlotBooked(expertVal, dateVal, previousTime)) {
+        timeSelect.value = '';
+        if (warningEl) {
+            warningEl.textContent = `This time slot (${previousTime}) is already booked for the selected specialist on ${dateVal}.`;
+        }
+    }
+}
+
 // Randevu formu select alanlarini doldur ve baglantilari kur
 function populateBookingForm() {
     const serviceSelect = document.getElementById('service');
@@ -452,42 +590,60 @@ function populateBookingForm() {
     }
 
     populateServiceOptions(null, '');
+    refreshTimeSlots();
 
-    if (timeSelect) {
-        timeSelect.innerHTML = `<option value="">Choose a Time Slot...</option>` +
-            TIME_SLOTS.map(t => `<option value="${t}">${t}</option>`).join('');
-    }
-
-    // Uzman secildiginde verdigi hizmetleri filtrele
+    // Uzman secildiginde verdigi hizmetleri filtrele ve dolu saatleri guncelle
     if (expertSelect && serviceSelect) {
         expertSelect.addEventListener('change', () => {
             if (isSyncingSelection) return;
             isSyncingSelection = true;
 
+            localStorage.setItem(STORAGE_KEYS.bookingExpert, expertSelect.value);
             const chosenExpert = SPECIALISTS.find(exp => exp.formValue === expertSelect.value);
             if (chosenExpert) {
                 populateServiceOptions(chosenExpert.services, serviceSelect.value);
+                localStorage.setItem(STORAGE_KEYS.bookingService, serviceSelect.value);
             } else {
                 populateServiceOptions(null, serviceSelect.value);
             }
 
             validateSelectedDate();
+            refreshTimeSlots();
             isSyncingSelection = false;
         });
 
-        // Hizmet secildiginde ilgili uzmani otomatik algila
+        // Hizmet secildiginde ilgili uzmani otomatik algila ve dolu saatleri guncelle
         serviceSelect.addEventListener('change', () => {
             if (isSyncingSelection) return;
             isSyncingSelection = true;
 
+            localStorage.setItem(STORAGE_KEYS.bookingService, serviceSelect.value);
             const matchedSpecialist = findSpecialistByService(serviceSelect.value);
             if (matchedSpecialist) {
                 expertSelect.value = matchedSpecialist.formValue;
+                localStorage.setItem(STORAGE_KEYS.bookingExpert, matchedSpecialist.formValue);
                 populateServiceOptions(matchedSpecialist.services, serviceSelect.value);
             }
 
             validateSelectedDate();
+            refreshTimeSlots();
             isSyncingSelection = false;
+        });
+    }
+
+    if (timeSelect) {
+        timeSelect.addEventListener('change', () => {
+            const warningEl = document.getElementById('dateWarning');
+            const expertVal = expertSelect?.value || '';
+            const dateVal = document.getElementById('date')?.value || '';
+            if (isSlotBooked(expertVal, dateVal, timeSelect.value)) {
+                timeSelect.value = '';
+                if (warningEl) {
+                    warningEl.textContent = 'Selected specialist already has an appointment at this date and time.';
+                }
+            } else if (warningEl && validateSelectedDate()) {
+                warningEl.textContent = '';
+            }
         });
     }
 }
@@ -527,44 +683,67 @@ function validateSelectedDate() {
     if (check.blocked) {
         dateInput.value = '';
         if (warningEl) warningEl.textContent = check.reason;
+        refreshTimeSlots();
         return false;
     }
 
     if (warningEl) warningEl.textContent = '';
+    refreshTimeSlots();
     return true;
 }
 
-// Check URL parameters on page load and configure form defaults
+// Sayfa yuklendiginde URL + localStorage senkronizasyonu
 document.addEventListener('DOMContentLoaded', () => {
     const activePage = document.body.dataset.page || '';
+    const urlParams = new URLSearchParams(window.location.search);
+
+    const paramService = urlParams.get('service') || '';
+    const paramExpert = urlParams.get('expert') || '';
+    const storedProfileExpert = localStorage.getItem(STORAGE_KEYS.profileExpert) || '';
+    const storedBookingService = localStorage.getItem(STORAGE_KEYS.bookingService) || '';
+    const storedBookingExpert = localStorage.getItem(STORAGE_KEYS.bookingExpert) || '';
+
+    if (paramService) {
+        localStorage.setItem(STORAGE_KEYS.bookingService, paramService);
+    }
+    if (paramExpert) {
+        localStorage.setItem(STORAGE_KEYS.bookingExpert, paramExpert);
+        localStorage.setItem(STORAGE_KEYS.profileExpert, paramExpert);
+    }
+
     renderLayout(activePage);
     renderServiceCards();
     renderPricePage();
-    renderSpecialists();
+    renderSpecialists(
+        activePage === 'specialists' ? (paramService || storedBookingService) : '',
+        activePage === 'specialists' ? (paramExpert || storedProfileExpert) : ''
+    );
     populateBookingForm();
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const paramService = urlParams.get('service');
-    const paramExpert = urlParams.get('expert');
     const serviceEl = document.getElementById('service');
     const expertEl = document.getElementById('expert');
+    const targetService = paramService || storedBookingService;
+    const targetExpert = paramExpert || storedBookingExpert;
 
-    if (paramExpert && expertEl) {
-        expertEl.value = paramExpert;
-        const chosenExpert = SPECIALISTS.find(exp => exp.formValue === paramExpert);
-        if (chosenExpert) {
-            populateServiceOptions(chosenExpert.services, paramService || '');
-        }
-    }
+    if (serviceEl && expertEl && (targetService || targetExpert)) {
+        isSyncingSelection = true;
 
-    if (paramService && serviceEl) {
-        const matchedSpecialist = findSpecialistByService(paramService);
-        if (matchedSpecialist && expertEl && !paramExpert) {
-            expertEl.value = matchedSpecialist.formValue;
-            populateServiceOptions(matchedSpecialist.services, paramService);
-        } else if (Array.from(serviceEl.options).some(opt => opt.value === paramService)) {
-            serviceEl.value = paramService;
+        if (targetExpert && SPECIALISTS.some(exp => exp.formValue === targetExpert)) {
+            expertEl.value = targetExpert;
+            const chosenExpert = SPECIALISTS.find(exp => exp.formValue === targetExpert);
+            populateServiceOptions(chosenExpert.services, targetService);
+        } else if (targetService) {
+            const matchedSpecialist = findSpecialistByService(targetService);
+            if (matchedSpecialist) {
+                expertEl.value = matchedSpecialist.formValue;
+                populateServiceOptions(matchedSpecialist.services, targetService);
+            } else if (Array.from(serviceEl.options).some(opt => opt.value === targetService)) {
+                serviceEl.value = targetService;
+            }
         }
+
+        isSyncingSelection = false;
+        refreshTimeSlots();
     }
 
     // Prevent selecting past dates & block closed/off days
@@ -603,13 +782,37 @@ function handleFormSubmit(event) {
     }
 
     const getVal = id => document.getElementById(id).value;
-    const modalMsg = document.getElementById('modalMessage');
+    const expertVal = getVal('expert');
+    const dateVal = getVal('date');
+    const timeVal = getVal('time');
+    const serviceVal = getVal('service');
+    const warningEl = document.getElementById('dateWarning');
 
-    modalMsg.innerHTML = `Dear <strong>${getVal('fullName')}</strong>,<br>Your appointment request for <strong>${getVal('service')}</strong> (${getVal('expert')}) on <strong>${getVal('date')}</strong> at <strong>${getVal('time')}</strong> has been received. A confirmation message will be sent to your phone shortly.`;
+    if (isSlotBooked(expertVal, dateVal, timeVal)) {
+        if (warningEl) {
+            warningEl.textContent = `${expertVal} already has an appointment on ${dateVal} at ${timeVal}. Please choose another time.`;
+        }
+        refreshTimeSlots();
+        document.getElementById('time')?.focus();
+        return;
+    }
+
+    saveBookedAppointment({
+        expert: expertVal,
+        date: dateVal,
+        time: timeVal,
+        service: serviceVal
+    });
+
+    const modalMsg = document.getElementById('modalMessage');
+    modalMsg.innerHTML = `Dear <strong>${getVal('fullName')}</strong>,<br>Your appointment request for <strong>${serviceVal}</strong> (${expertVal}) on <strong>${dateVal}</strong> at <strong>${timeVal}</strong> has been received. A confirmation message will be sent to your phone shortly.`;
 
     document.getElementById('modalOverlay').style.display = 'flex';
     event.target.reset();
+    localStorage.removeItem(STORAGE_KEYS.bookingService);
+    localStorage.removeItem(STORAGE_KEYS.bookingExpert);
     populateServiceOptions(null, '');
+    refreshTimeSlots();
 }
 
 // Close Modal
