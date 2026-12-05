@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAN Beauty Center & Hair Saloon - Price List</title>
+    <link rel="icon" type="image/jpeg" href="Images/logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <a href="ana_sayfa_ve_hizmetlerimiz.html" class="logo">
+            <img src="Images/logo.jpg" alt="CAN Beauty Center Logo" class="logo-img">
+            <span class="logo-text"><span>Beauty Center & Hair Saloon</span></span>
+        </a>
+        <nav class="nav-menu">
+            <a href="ana_sayfa_ve_hizmetlerimiz.html" class="nav-link"><i class="fa-solid fa-spa"></i> Services</a>
+            <a href="uzman_profili.html" class="nav-link"><i class="fa-solid fa-user-tie"></i> Specialists</a>
+            <a href="fiyat_listesi.html" class="nav-link active"><i class="fa-solid fa-receipt"></i> Price List</a>
+            <a href="randevu_formu.html" class="nav-link btn-nav-cta"><i class="fa-solid fa-calendar-check"></i> Book Now</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- 3. PRICE LIST TABLE PAGE -->
+        <section id="fiyatlar" class="page-section active">
+            <div class="section-header">
+                <h2>Service & Price List</h2>
+                <p>Our transparent and fixed pricing menu. Search by keyword or filter by category below.</p>
+            </div>
+
+            <div class="table-controls">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" onkeyup="applyTableFilters()" placeholder="Search service name or category...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterCategory('all', event)">All</button>
+                    <button class="filter-btn" onclick="filterCategory('Hair Design', event)">Hair</button>
+                    <button class="filter-btn" onclick="filterCategory('Skin Care', event)">Skin</button>
+                    <button class="filter-btn" onclick="filterCategory('Makeup', event)">Makeup</button>
+                    <button class="filter-btn" onclick="filterCategory('Nail Art', event)">Nails</button>
+                    <button class="filter-btn" onclick="filterCategory('Eyes & Brows', event)">Eyes & Brows</button>
+                    <button class="filter-btn" onclick="filterCategory('Body Care', event)">Body Care</button>
+                    <button class="filter-btn" onclick="filterCategory('Hair Removal', event)">Hair Removal</button>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <table id="priceTable">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Service Name</th>
+                            <th>Average Duration</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-category="Hair Design">
+                            <td><span class="cat-badge sac">Hair Design</span></td>
+                            <td class="service-name">Haircut & Coloring</td>
+                            <td>90 Mins</td>
+                            <td class="price-val">1500 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Haircut & Coloring')">Select</button></td>
+                        </tr>
+                        <tr data-category="Hair Design">
+                            <td><span class="cat-badge sac">Hair Design</span></td>
+                            <td class="service-name">Women's Haircut & Blow-Dry</td>
+                            <td>45 Mins</td>
+                            <td class="price-val">1500 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Women\'s Haircut & Blow-Dry')">Select</button></td>
+                        </tr>
+                        <tr data-category="Hair Design">
+                            <td><span class="cat-badge sac">Hair Design</span></td>
+                            <td class="service-name">Ombre / Sombre / Highlights</td>
+                            <td>120 Mins</td>
+                            <td class="price-val">2500 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Ombre / Sombre / Highlights')">Select</button></td>
+                        </tr>
+                        <tr data-category="Hair Design">
+                            <td><span class="cat-badge sac">Hair Design</span></td>
+                            <td class="service-name">Brazilian Blowout / Keratin Care</td>
+                            <td>90 Mins</td>
+                            <td class="price-val">1800 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Brazilian Blowout / Keratin Care')">Select</button></td>
+                        </tr>
+                        <tr data-category="Hair Design">
+                            <td><span class="cat-badge sac">Hair Design</span></td>
+                            <td class="service-name">Hair Botox & Deep Repair</td>
+                            <td>75 Mins</td>
+                            <td class="price-val">1600 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Hair Botox & Deep Repair')">Select</button></td>
+                        </tr>
+                        <tr data-category="Skin Care">
+                            <td><span class="cat-badge cilt">Skin Care</span></td>
+                            <td class="service-name">Hydrafacial Skin Care</td>
+                            <td>60 Mins</td>
+                            <td class="price-val">4500 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Hydrafacial Skin Care')">Select</button></td>
+                        </tr>
+                        <tr data-category="Skin Care">
+                            <td><span class="cat-badge cilt">Skin Care</span></td>
+                            <td class="service-name">Medical Skin Care</td>
+                            <td>60 Mins</td>
+                            <td class="price-val">4000 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Medical Skin Care')">Select</button></td>
+                        </tr>
+                        <tr data-category="Makeup">
+                            <td><span class="cat-badge makyaj">Makeup</span></td>
+                            <td class="service-name">Porcelain & Bridal Makeup</td>
+                            <td>75 Mins</td>
+                            <td class="price-val">2500 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Porcelain & Bridal Makeup')">Select</button></td>
+                        </tr>
+                        <tr data-category="Nail Art">
+                            <td><span class="cat-badge tirnak">Nail Art</span></td>
+                            <td class="service-name">Gel Nails & Permanent Polish</td>
+                            <td>60 Mins</td>
+                            <td class="price-val">750 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Gel Nails & Permanent Polish')">Select</button></td>
+                        </tr>
+                        <tr data-category="Eyes & Brows">
+                            <td><span class="cat-badge makyaj">Eyes & Brows</span></td>
+                            <td class="service-name">Lash Lifting & Brow Lamination</td>
+                            <td>50 Mins</td>
+                            <td class="price-val">850 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Lash Lifting & Brow Lamination')">Select</button></td>
+                        </tr>
+                        <tr data-category="Eyes & Brows">
+                            <td><span class="cat-badge makyaj">Eyes & Brows</span></td>
+                            <td class="service-name">Silk Eyelash Extensions</td>
+                            <td>90 Mins</td>
+                            <td class="price-val">1100 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Silk Eyelash Extensions')">Select</button></td>
+                        </tr>
+                        <tr data-category="Body Care">
+                            <td><span class="cat-badge cilt">Body Care</span></td>
+                            <td class="service-name">Lymphatic Drainage & Spa Body Massage</td>
+                            <td>60 Mins</td>
+                            <td class="price-val">3500 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Lymphatic Drainage & Spa Body Massage')">Select</button></td>
+                        </tr>
+                        <tr data-category="Hair Removal">
+                            <td><span class="cat-badge tirnak">Hair Removal</span></td>
+                            <td class="service-name">Ice-Tip Laser Hair Removal</td>
+                            <td>45 Mins</td>
+                            <td class="price-val">9000 TL</td>
+                            <td><button class="tbl-btn" onclick="quickSelectService('Ice-Tip Laser Hair Removal')">Select</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>CAN Beauty Center & Hair Salon</h4>
+                <p>Enhancing your natural beauty with modern techniques, certified specialists, and a hygienic salon atmosphere.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <p>Monday - Friday: 09:00 - 19:00</p>
+                <p>Saturday: 10:00 - 17:00 (Closed on Sundays)</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Cukurova/Adana,Türkiye</p>
+                <p><i class="fa-solid fa-phone"></i> +90 (322) 000 01 01</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

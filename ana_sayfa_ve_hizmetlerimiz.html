@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAN Beauty Center & Hair Saloon - Our Services</title>
+    <link rel="icon" type="image/jpeg" href="Images/logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <a href="ana_sayfa_ve_hizmetlerimiz.html" class="logo">
+            <img src="Images/logo.jpg" alt="CAN Beauty Center Logo" class="logo-img">
+            <span class="logo-text"><span>Beauty Center & Hair Saloon</span></span>
+        </a>
+        <nav class="nav-menu">
+            <a href="ana_sayfa_ve_hizmetlerimiz.html" class="nav-link active"><i class="fa-solid fa-spa"></i> Services</a>
+            <a href="uzman_profili.html" class="nav-link"><i class="fa-solid fa-user-tie"></i> Specialists</a>
+            <a href="fiyat_listesi.html" class="nav-link"><i class="fa-solid fa-receipt"></i> Price List</a>
+            <a href="randevu_formu.html" class="nav-link btn-nav-cta"><i class="fa-solid fa-calendar-check"></i> Book Now</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- 1. SERVICES LIST PAGE -->
+        <section id="hizmetler" class="page-section active">
+            <div class="hero-banner">
+                <span class="sub-title">Luxury Care & Aesthetics</span>
+                <h1>A Tailored Beauty Experience</h1>
+                <p>Personalized hair designs, innovative skin care treatments, and professional aesthetic touches.</p>
+            </div>
+
+            <div class="cards-grid">
+                <!-- 1.kart Saç Kesimi -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="Images/sackesimi.jpg" alt="Haircut & Coloring">
+                        <span class="card-category">Hair Design</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Haircut & Coloring</h3>
+                        <p>Modern cuts tailored to your facial anatomy, Ombre, Sombre, Balayage, and personalized organic coloring.</p>
+                        <div class="card-details">
+                            <span><i class="fa-regular fa-clock"></i> 90 Mins</span>
+                            <span class="price">1500 TL</span>
+                        </div>
+                        <button class="card-btn" onclick="quickSelectService('Haircut & Coloring')">Book Appointment <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- 2.Hizmet Cilt bakımı -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="Images/kart_2.jpeg" alt="Hydrafacial Skin Care">
+                        <span class="card-category">Skin Care</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Hydrafacial Skin Care</h3>
+                        <p>Deep medical pore cleansing, hyaluronic acid infusion, and cell-renewing anti-aging therapy.</p>
+                        <div class="card-details">
+                            <span><i class="fa-regular fa-clock"></i> 60 Mins</span>
+                            <span class="price">4000 TL</span>
+                        </div>
+                        <button class="card-btn" onclick="quickSelectService('Hydrafacial Skin Care')">Book Appointment <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- 3.kartMakyaj -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="Images/gelinmakyaji.jpg" alt="Porcelain & Bridal Makeup">
+                        <span class="card-category">Makeup</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Porcelain & Bridal Makeup</h3>
+                        <p>Long-lasting, water-resistant professional porcelain makeup application for your special occasions.</p>
+                        <div class="card-details">
+                            <span><i class="fa-regular fa-clock"></i> 75 Mins</span>
+                            <span class="price">2500 TL</span>
+                        </div>
+                        <button class="card-btn" onclick="quickSelectService('Porcelain & Bridal Makeup')">Book Appointment <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- 4.hizmet Tırnak  -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="Images/kart_4.jpeg" alt="Gel Nails & Permanent Polish">
+                        <span class="card-category">Nail Art</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Gel Nails & Permanent Polish</h3>
+                        <p>Medical manicure, gel and acrylic nail extensions, custom nail art, and long-lasting permanent polish.</p>
+                        <div class="card-details">
+                            <span><i class="fa-regular fa-clock"></i> 60 Mins</span>
+                            <span class="price">750 TL</span>
+                        </div>
+                        <button class="card-btn" onclick="quickSelectService('Gel Nails & Permanent Polish')">Book Appointment <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!--  5.hizmet  Kaş ve Kirpik -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="Images/kart_5.jpeg" alt="Lash Lifting & Brow Lamination">
+                        <span class="card-category">Eyes & Brows</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Lash Lifting & Brow Lamination</h3>
+                        <p>Keratin-enriched lifting and brow shaping that adds natural curl, lift, and volume to your lashes.</p>
+                        <div class="card-details">
+                            <span><i class="fa-regular fa-clock"></i> 50 Mins</span>
+                            <span class="price">850 TL</span>
+                        </div>
+                        <button class="card-btn" onclick="quickSelectService('Lash Lifting & Brow Lamination')">Book Appointment <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- 6.hizmet  kirpik -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="Images/kart_6.jpg" alt="Silk Eyelash Extensions">
+                        <span class="card-category">Eyes & Brows</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Silk Eyelash Extensions</h3>
+                        <p>Weightless natural or high-volume silk eyelashes in lengths custom-selected for your eye shape.</p>
+                        <div class="card-details">
+                            <span><i class="fa-regular fa-clock"></i> 90 Mins</span>
+                            <span class="price">1100 TL</span>
+                        </div>
+                        <button class="card-btn" onclick="quickSelectService('Silk Eyelash Extensions')">Book Appointment <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- 7.kart lenf drenaj  -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="Images/kart_7.jpeg" alt="Lymphatic Drainage & Spa Body Massage">
+                        <span class="card-category">Body Care</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Lymphatic Drainage & Spa Body Massage</h3>
+                        <p>Detoxifying lymphatic drainage therapy and firming body massage with soothing aromatherapy oils.</p>
+                        <div class="card-details">
+                            <span><i class="fa-regular fa-clock"></i> 60 Mins</span>
+                            <span class="price">3500 TL</span>
+                        </div>
+                        <button class="card-btn" onclick="quickSelectService('Lymphatic Drainage & Spa Body Massage')">Book Appointment <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- 8. Hizmet Lazer -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="Images/kart_8.jpeg" alt="Ice-Tip Laser Hair Removal">
+                        <span class="card-category">Hair Removal</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Ice-Tip Laser Hair Removal</h3>
+                        <p>Painless, permanent laser hair removal session featuring state-of-the-art cooling tip technology.</p>
+                        <div class="card-details">
+                            <span><i class="fa-regular fa-clock"></i> 45 Mins</span>
+                            <span class="price">9000 TL</span>
+                        </div>
+                        <button class="card-btn" onclick="quickSelectService('Ice-Tip Laser Hair Removal')">Book Appointment <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- 9.Hizmet Saç botoksu -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="Images/kart_9.jpeg" alt="Hair Botox & Deep Repair">
+                        <span class="card-category">Hair Design</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Hair Botox & Deep Repair</h3>
+                        <p>Intensive vitamin and keratin infusion that reconstructs damaged and chemically treated hair strands.</p>
+                        <div class="card-details">
+                            <span><i class="fa-regular fa-clock"></i> 75 Mins</span>
+                            <span class="price">8500 TL</span>
+                        </div>
+                        <button class="card-btn" onclick="quickSelectService('Hair Botox & Deep Repair')">Book Appointment <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- En alltaki footer sekmesi -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>CAN Beauty Center & Hair Salon</h4>
+                <p>Enhancing your natural beauty with modern techniques, certified specialists, and a hygienic salon atmosphere.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <p>Monday - Friday: 09:00 - 19:00</p>
+                <p>Saturday: 10:00 - 17:00 (Closed on Sundays)</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Çukurova/Adana,Türkiye</p>
+                <p><i class="fa-solid fa-phone"></i> +90 (322) 000 01 01</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

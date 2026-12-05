@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAN Beauty Center & Hair Saloon - Book Appointment</title>
+    <link rel="icon" type="image/jpeg" href="Images/logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- -Başlık -->
+    <header class="navbar">
+        <a href="ana_sayfa_ve_hizmetlerimiz.html" class="logo">
+            <img src="Images/logo.jpg" alt="CAN Beauty Center Logo" class="logo-img">
+            <span class="logo-text"><span>Beauty Center & Hair Saloon</span></span>
+        </a>
+        <nav class="nav-menu">
+            <a href="ana_sayfa_ve_hizmetlerimiz.html" class="nav-link"><i class="fa-solid fa-spa"></i> Services</a>
+            <a href="uzman_profili.html" class="nav-link"><i class="fa-solid fa-user-tie"></i> Specialists</a>
+            <a href="fiyat_listesi.html" class="nav-link"><i class="fa-solid fa-receipt"></i> Price List</a>
+            <a href="randevu_formu.html" class="nav-link btn-nav-cta active"><i class="fa-solid fa-calendar-check"></i> Book Now</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- 4. Randevu Bölümü -->
+        <section id="randevu" class="page-section active">
+            <div class="form-wrapper">
+                <div class="form-header">
+                    <h2>Book an Online Appointment</h2>
+                    <p>Select your desired service, preferred specialist, and time slot to confirm your visit instantly.</p>
+                </div>
+
+                <form id="appointmentForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="fullName">Full Name *</label>
+                            <div class="input-with-icon">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="text" id="fullName" required placeholder="Your Full Name">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="phone">Phone Number *</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" id="phone" required placeholder="+90 5XX XXX XX XX">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="service">Desired Service *</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <select id="service" required>
+                                    <option value="">Please Select a Service...</option>
+                                    <option value="Haircut & Coloring">Haircut & Coloring ($120)</option>
+                                    <option value="Women's Haircut & Blow-Dry">Women's Haircut & Blow-Dry ($60)</option>
+                                    <option value="Ombre / Sombre / Highlights">Ombre / Sombre / Highlights ($250)</option>
+                                    <option value="Brazilian Blowout / Keratin Care">Brazilian Blowout / Keratin Care ($180)</option>
+                                    <option value="Hair Botox & Deep Repair">Hair Botox & Deep Repair ($160)</option>
+                                    <option value="Hydrafacial Skin Care">Hydrafacial Skin Care ($150)</option>
+                                    <option value="Medical Skin Care">Medical Skin Care ($100)</option>
+                                    <option value="Porcelain & Bridal Makeup">Porcelain & Bridal Makeup ($200)</option>
+                                    <option value="Gel Nails & Permanent Polish">Gel Nails & Permanent Polish ($75)</option>
+                                    <option value="Lash Lifting & Brow Lamination">Lash Lifting & Brow Lamination ($85)</option>
+                                    <option value="Silk Eyelash Extensions">Silk Eyelash Extensions ($110)</option>
+                                    <option value="Lymphatic Drainage & Spa Body Massage">Lymphatic Drainage & Spa Body Massage ($130)</option>
+                                    <option value="Ice-Tip Laser Hair Removal">Ice-Tip Laser Hair Removal ($95)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="expert">Preferred Specialist</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-user-doctor"></i>
+                                <select id="expert">
+                                    <option value="No Preference">No Preference (First Available Specialist)</option>
+                                    <option value="Can Muhammed Ali Cin (Lead Color Specialist)">Can Muhammed Ali Cin (Hair Design Specialist)</option>
+                                    <option value="Ata Göksal (Skin Care Specialist)">Ata Göksal (Skin Care Specialist)</option>
+                                    <option value="Furkan Ertekin (Makeup Artist)">Furkan Ertekin (Makeup Artist)</option>
+                                    <option value="Numan Ozan Can (Bridal Hair Master)">Numan Ozan Can (Nail Design Master)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="date">Appointment Date *</label>
+                            <div class="input-with-icon">
+                                <i class="fa-regular fa-calendar"></i>
+                                <input type="date" id="date" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="time">Select Time *</label>
+                            <div class="input-with-icon">
+                                <i class="fa-regular fa-clock"></i>
+                                <select id="time" required>
+                                    <option value="">Choose a Time Slot...</option>
+                                    <option value="09:30">09:30</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="13:30">13:30</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:30">16:30</option>
+                                    <option value="18:00">18:00</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label for="notes">Special Requests / Notes</label>
+                        <textarea id="notes" rows="3" placeholder="Any allergies or additional details you would like us to know..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn"><i class="fa-solid fa-check-to-slot"></i> Confirm Appointment</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Dialog -->
+    <div id="modalOverlay" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3>Appointment Confirmed!</h3>
+            <p id="modalMessage"></p>
+            <button onclick="closeModal()" class="modal-close-btn">Great, Thank You</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>CAN Beauty Center & Hair Salon</h4>
+                <p>Enhancing your natural beauty with modern techniques, certified specialists, and a hygienic salon atmosphere.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <p>Monday - Friday: 09:00 - 19:00</p>
+                <p>Saturday: 10:00 - 17:00 (Closed on Sundays)</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Cukurova/Adana,Türkiye</p>
+                <p><i class="fa-solid fa-phone"></i> +90 (322) 000 01 01</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

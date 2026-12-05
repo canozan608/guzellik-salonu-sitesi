@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAN Beauty Center & Hair Saloon - Our Specialist</title>
+    <link rel="icon" type="image/jpeg" href="Images/logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <a href="ana_sayfa_ve_hizmetlerimiz.html" class="logo">
+            <img src="Images/logo.jpg" alt="CAN Beauty Center Logo" class="logo-img">
+            <span class="logo-text"><span>Beauty Center & Hair Saloon</span></span>
+        </a>
+        <nav class="nav-menu">
+            <a href="ana_sayfa_ve_hizmetlerimiz.html" class="nav-link"><i class="fa-solid fa-spa"></i> Services</a>
+            <a href="uzman_profili.html" class="nav-link active"><i class="fa-solid fa-user-tie"></i> Specialists</a>
+            <a href="fiyat_listesi.html" class="nav-link"><i class="fa-solid fa-receipt"></i> Price List</a>
+            <a href="randevu_formu.html" class="nav-link btn-nav-cta"><i class="fa-solid fa-calendar-check"></i> Book Now</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section id="uzman" class="page-section active">
+            <div class="section-header">
+                <h2>Our Best Specialist</h2>
+                <p>We provide personalized beauty and care consultations with our experienced, certified professionals.</p>
+            </div>
+
+            <div class="experts-list">
+                <!-- uzman-->
+                <div class="profile-container">
+                    <div class="profile-left">
+                        <img src="Images/uzmanprofili.jpeg" alt="Can Muhammed Ali Cin" class="profile-avatar">
+                        <div class="profile-badge"><i class="fa-solid fa-award"></i> Lead Color Specialist</div>
+                        <div class="rating-box">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="rating-text">4.9 / 5.0 (142 Reviews)</span>
+                        </div>
+                        <button class="card-btn expert-cta-btn" onclick="quickSelectExpert('Can Muhammed Ali Cin (Lead Color Specialist)')">
+                            Book Appointment <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="profile-right">
+                        <h2>Can Muhammed Ali Cin</h2>
+                        <p class="role-title">Founder & Lead Color Specialist</p>
+                        <div class="divider"></div>
+                        <h3>About & Experience</h3>
+                        <p class="bio-text">
+                            With 12 years of experience in professional hairstyling and hair design, Can Muhammed Ali Cin specializes in advanced coloring techniques, organic keratin therapies, and modern cuts tailored to facial anatomy. He leads personalized color analysis and style consultations at our salon.
+                        </p>
+                        <h3>Areas of Expertise</h3>
+                        <div class="skills-list">
+                            <span class="skill-chip"><i class="fa-solid fa-check"></i> Blonde Balayage & Ombre</span>
+                            <span class="skill-chip"><i class="fa-solid fa-check"></i> Organic Keratin Therapy</span>
+                            <span class="skill-chip"><i class="fa-solid fa-check"></i> Modern Haircuts</span>
+                            <span class="skill-chip"><i class="fa-solid fa-check"></i> Hair Botox & Repair</span>
+                        </div>
+                        <h3>Working Schedule</h3>
+                        <div class="schedule-box">
+                            <div class="schedule-item">
+                                <span><i class="fa-regular fa-calendar-days"></i> Tuesday - Saturday</span>
+                                <strong>09:00 - 19:00</strong>
+                            </div>
+                            <div class="schedule-item">
+                                <span><i class="fa-regular fa-calendar-days"></i> Sunday</span>
+                                <strong>10:00 - 17:00</strong>
+                            </div>
+                            <div class="schedule-item off">
+                                <span><i class="fa-regular fa-calendar-xmark"></i> Monday</span>
+                                <strong>Closed / Off</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>CAN Beauty Center & Hair Salon</h4>
+                <p>Enhancing your natural beauty with modern techniques, certified specialists, and a hygienic salon atmosphere.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <p>Monday - Friday: 09:00 - 19:00</p>
+                <p>Saturday: 10:00 - 17:00 (Closed on Sundays)</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Cukurova/Adana, Türkiye</p>
+                <p><i class="fa-solid fa-phone"></i> +90 (322) 000 01 01</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
