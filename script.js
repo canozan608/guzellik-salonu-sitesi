@@ -1,38 +1,40 @@
 let activeTableCategory = 'all';
 
-// Hizmet veya uzman seçildiğinde randevu sayfasına parametreyle yönlendir
+// Redirect to appointment page with pre-selected service
 const quickSelectService = (serviceName) => {
     window.location.href = `randevu_formu.html?service=${encodeURIComponent(serviceName)}`;
 };
 
+// Redirect to appointment page with pre-selected specialist
 const quickSelectExpert = (expertName) => {
     window.location.href = `randevu_formu.html?expert=${encodeURIComponent(expertName)}`;
 };
 
-// Sayfa yüklendiğinde URL parametrelerini doldur ve geçmiş tarih seçimini engelle
+// Check URL parameters on page load and configure form defaults
 document.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
+    const urlParams = new URLSearchParams(window.location.search);
 
     ['service', 'expert'].forEach(key => {
-        const val = params.get(key);
+        const val = urlParams.get(key);
         const el = document.getElementById(key);
         if (val && el) el.value = val;
     });
 
+    // Prevent selecting past dates
     const dateInput = document.getElementById('date');
     if (dateInput) {
         dateInput.min = new Date().toISOString().split('T')[0];
     }
 });
 
-// Fiyat Listesi: Arama ve kategori filtresini birlikte uygula
+// Price List: Apply both search text and category filter simultaneously
 function applyTableFilters() {
     const searchText = (document.getElementById('searchInput')?.value || '').toUpperCase().trim();
 
     document.querySelectorAll('#priceTable tbody tr').forEach(tr => {
-        const matchesCat = activeTableCategory === 'all' || tr.dataset.category === activeTableCategory;
+        const matchesCategory = activeTableCategory === 'all' || tr.dataset.category === activeTableCategory;
         const matchesSearch = tr.innerText.toUpperCase().includes(searchText);
-        tr.style.display = (matchesCat && matchesSearch) ? '' : 'none';
+        tr.style.display = (matchesCategory && matchesSearch) ? '' : 'none';
     });
 }
 
@@ -43,7 +45,7 @@ function filterCategory(cat, event) {
     applyTableFilters();
 }
 
-// Randevu Formu Gönderimi ve Onay Modalı
+// Appointment Form Submit Handler
 function handleFormSubmit(event) {
     event.preventDefault();
 
@@ -56,6 +58,7 @@ function handleFormSubmit(event) {
     event.target.reset();
 }
 
+// Close Modal
 const closeModal = () => {
     document.getElementById('modalOverlay').style.display = 'none';
 };
